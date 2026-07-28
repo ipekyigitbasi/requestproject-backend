@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.poproject</groupId>
-    <artifactId>feature-request-backend</artifactId>
+    <artifactId>requestproject-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>featureproject-backend</name>
-    <description>featureproject-backend</description>
+    <name>requestproject-backend</name>
+    <description>requestproject-backend</description>
     <url/>
     <licenses>
         <license/>
