@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: featureproject-db
+    environment:
+      POSTGRES_USER: featureuser
+      POSTGRES_PASSWORD: featurepass
+      POSTGRES_DB: featureproject
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
