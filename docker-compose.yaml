@@ -1,15 +1,47 @@
 services:
-  postgres:
+  db:
     image: postgres:16
     container_name: featureproject-db
     environment:
+      POSTGRES_DB: featureproject
       POSTGRES_USER: featureuser
       POSTGRES_PASSWORD: featurepass
-      POSTGRES_DB: featureproject
     ports:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U featureuser -d featureproject"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: featureproject-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/featureproject
+      SPRING_DATASOURCE_USERNAME: featureuser
+      SPRING_DATASOURCE_PASSWORD: featurepass
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: /Users/ipekyigitbasi/dev/requestproject-frontend
+      dockerfile: Dockerfile
+    container_name: featureproject-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
 
 volumes:
   postgres_data:
+    external: true
+    name: featureproject-backend_postgres_data

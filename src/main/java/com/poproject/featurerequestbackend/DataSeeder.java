@@ -34,6 +34,12 @@ public class DataSeeder implements CommandLineRunner {
                 LocalDateTime.of(2026, 7, 1, 0, 0),
                 null,
                 null,
+                null,
+                null,
+                null,
+                null,
+                false,  // ← yeni: deleted
+                null,   // ← yeni: deletedAt
                 null
         ));
 
@@ -47,6 +53,12 @@ public class DataSeeder implements CommandLineRunner {
                 LocalDateTime.of(2026, 6, 15, 0, 0),
                 "Q3 planına eklendi, sprint 4te başlanacak.",
                 null,
+                null,
+                null,
+                null,
+                null,
+                false,  // ← yeni: deleted
+                null,   // ← yeni: deletedAt
                 null
         ));
 
@@ -60,6 +72,12 @@ public class DataSeeder implements CommandLineRunner {
                 LocalDateTime.of(2026, 5, 20, 0, 0),
                 "Bildirim ayarları genel ayarlarda zaten mevcut, ayrı özellik gerekmiyor.",
                 null,
+                null,
+                null,
+                null,
+                null,
+                false,  // ← yeni: deleted
+                null,   // ← yeni: deletedAt
                 null
         ));
 

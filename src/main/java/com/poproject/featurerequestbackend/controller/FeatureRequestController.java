@@ -5,12 +5,12 @@ import com.poproject.featurerequestbackend.dto.FeatureRequestResponse;
 import com.poproject.featurerequestbackend.dto.UpdateStatusDto;
 import com.poproject.featurerequestbackend.service.FeatureRequestService;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import com.poproject.featurerequestbackend.dto.StatusCountResponse;
+import java.util.List;
 import java.util.List;
 
 import java.util.UUID;
@@ -28,11 +28,16 @@ public class FeatureRequestController {
 
     @GetMapping
     public Page<FeatureRequestResponse> getAllRequests(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size,
-            @RequestHeader("X-Voter-Id") String voterId) {
-        Pageable pageable = PageRequest.of(page, size);
-        return service.getAllRequests(pageable, voterId);
+            @RequestHeader("X-Voter-Id") String voterId,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) com.poproject.featurerequestbackend.model.RequestStatus status,
+            @RequestParam(required = false) com.poproject.featurerequestbackend.model.RequestCategory category,
+            @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate startDate,
+            @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate endDate,
+            @RequestParam(required = false) Integer minVotes,
+            @org.springframework.data.web.PageableDefault(size = 20) Pageable pageable
+    ) {
+        return service.getAllRequests(pageable, voterId, search, status, category, startDate, endDate, minVotes);
     }
 
     @PostMapping
@@ -57,8 +62,8 @@ public class FeatureRequestController {
         service.deleteRequest(id);
     }
 
-    @GetMapping("/stats")
-    public List<StatusCountResponse> getStatusCounts() {
-        return service.getStatusCounts();
+    @GetMapping("/{id}/history")
+    public List<com.poproject.featurerequestbackend.model.StatusHistory> getHistory(@PathVariable UUID id) {
+        return service.getHistoryForRequest(id);
     }
 }

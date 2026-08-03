@@ -15,6 +15,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@EntityListeners(org.springframework.data.jpa.domain.support.AuditingEntityListener.class)
+@org.hibernate.annotations.SQLRestriction("deleted = false")
 public class FeatureRequest {
 
     @Id
@@ -49,4 +51,23 @@ public class FeatureRequest {
     @Lob
     @Column(columnDefinition = "TEXT")
     private String attachmentDataUrl;
+
+    @org.springframework.data.annotation.CreatedBy
+    @Column(name = "created_by_audit", updatable = false)
+    private String createdByAudit;
+
+    @org.springframework.data.annotation.LastModifiedDate
+    @Column(name = "last_modified_at")
+    private LocalDateTime lastModifiedAt;
+
+    @org.springframework.data.annotation.LastModifiedBy
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
+    private String deletedBy;
 }
